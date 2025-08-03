@@ -1,0 +1,868 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+<!-- 2025-08-03 Sun 15:45 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proyecto 2DO Bimestre ICCD332 Arquitectura de Computadores</title>
+<meta name="author" content="Edison Soto, Miguel Molina, Alisson Quimbita" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Proyecto 2DO Bimestre ICCD332 Arquitectura de Computadores</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org569bd77">1. City Weather APP: Yakutsk</a></li>
+<li><a href="#org74a85c3">2. Formulación del Problema</a></li>
+<li><a href="#org804e25b">3. Contexto de la ciudad analizada: Yakutsk</a>
+<ul>
+<li><a href="#org417e943">3.1. Ubicación geográfica</a></li>
+<li><a href="#orga92ada0">3.2. Primero por su clima:</a></li>
+<li><a href="#org35d9469">3.3. Además de :</a></li>
+</ul>
+</li>
+<li><a href="#org1036802">4. Uso de editores de texto en el proyecto</a>
+<ul>
+<li><a href="#orgc07cd46">4.1. Emacs</a></li>
+<li><a href="#org5f760fd">4.2. Nano</a></li>
+</ul>
+</li>
+<li><a href="#org640964d">5. Comandos de Linux utilizados en el proyecto</a>
+<ul>
+<li><a href="#org3089590">5.1. Comandos que usamos con respecto a la navegación y administración de carpetas</a></li>
+<li><a href="#org9d8c9d6">5.2. Comandos que usamos  para ver y editar archivos</a></li>
+<li><a href="#org7a9e82d">5.3. Comandos relacionados con scripts y automatización usados</a></li>
+<li><a href="#org979459b">5.4. Comandos de copia y organización que se usaron</a></li>
+<li><a href="#orgae40f59">5.5. Comandos de servicios del sistema usados</a></li>
+<li><a href="#org83bd0df">5.6. Comandos para ejecutar Python ( Aunque Emacs tambièn fue usado para generar desde ahi la tabla de datos que se muestra al final de este trabajo)</a></li>
+</ul>
+</li>
+<li><a href="#orga825d5b">6. Flujo general de nuestro proyecto</a>
+<ul>
+<li><a href="#org56ee676">6.1. Estructura de carpetas y archivos ( tree ~/YakutskWeather)</a></li>
+</ul>
+</li>
+<li><a href="#orgd78718d">7. Scripts principales</a>
+<ul>
+<li><a href="#orgf0535ee">7.1. Script Python: get<sub>weather.py</sub></a></li>
+<li><a href="#org2aac3eb">7.2. graficas.py</a></li>
+<li><a href="#org4483140">7.3. get-weather.sh</a></li>
+<li><a href="#org91a1f9d">7.4. Automatización con crontab ( Parte fundamental e importante del proyecto)</a></li>
+</ul>
+</li>
+<li><a href="#org922ebc4">8. Generación del sitio web</a>
+<ul>
+<li><a href="#org702b391">8.1. ¿Por qué hemos creado varias carpetas de imágenes?</a></li>
+</ul>
+</li>
+<li><a href="#orgaa70efc">9. Visualización de Resultados</a>
+<ul>
+<li><a href="#org4d2d7aa">9.1. Gráficas Generadas</a></li>
+</ul>
+</li>
+<li><a href="#org39f4552">10. Tabla de Datos Recientes (Últimos 10 registros)</a></li>
+<li><a href="#org2b77cce">11. Conclusión a la que llegamos:</a></li>
+<li><a href="#orgc015e33">12. Anexos:</a></li>
+<li><a href="#org542eaa4">13. Referencias</a></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org569bd77" class="outline-2">
+<h2 id="org569bd77"><span class="section-number-2">1.</span> City Weather APP: Yakutsk</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Este proyecto tiene como objetivo <b><b>consultar datos climáticos en tiempo real</b></b> de la ciudad de <b>Yakutsk</b> usando la API de OpenWeatherMap, almacenarlos y generar un <b><b>sitio web automatizado</b></b> que muestra gráficas y tablas, todo esto a partir de generar nuestra APY en el sitio web mencionado por el ingeniero en clases y de desarrollar un Script en phyton para recojer esos datos de la APY
+</p>
+</div>
+</div>
+
+<div id="outline-container-org74a85c3" class="outline-2">
+<h2 id="org74a85c3"><span class="section-number-2">2.</span> Formulación del Problema</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+Consultar el API de OpenWeatherMap para Yakutsk y guardar los resultados en `clima-yakutsk-hoy.csv` cada 15 minutos.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org804e25b" class="outline-2">
+<h2 id="org804e25b"><span class="section-number-2">3.</span> Contexto de la ciudad analizada: Yakutsk</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org417e943" class="outline-3">
+<h3 id="org417e943"><span class="section-number-3">3.1.</span> Ubicación geográfica</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+Yakutsk es una ciudad ubicada en el noreste de Rusia, en la región de Siberia, a orillas del río Lena. Es la capital de la República de Sajá (Yakutia) y está situada en una de las zonas más frías del planeta.
+</p>
+
+
+<div id="org501ec04" class="figure">
+<p><img src="images/mapa.png" alt="mapa.png" />
+</p>
+<p><span class="figure-number">Figura 1: </span>Mapa de ubicación de Yakutsk en Rusia</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orga92ada0" class="outline-3">
+<h3 id="orga92ada0"><span class="section-number-3">3.2.</span> Primero por su clima:</h3>
+<div class="outline-text-3" id="text-3-2">
+<ul class="org-ul">
+<li>Yakutsk es conocida como una de las <b><b>ciudades más frías del mundo</b></b>.</li>
+<li>Durante el invierno, las temperaturas pueden descender hasta los <b><b>-50 °C</b></b>, mientras que en verano pueden superar los <b><b>30 °C</b></b>.</li>
+<li>Su clima es <b><b>subártico extremo</b></b>, con inviernos largos y extremadamente fríos y veranos cortos pero cálidos.</li>
+<li>Presenta grandes variaciones térmicas entre estaciones, lo que la hace un caso interesante de estudio climático.</li>
+</ul>
+
+
+<div id="orgb04b98a" class="figure">
+<p><img src="images/nieve1.jpg" alt="nieve1.jpg" />
+</p>
+<p><span class="figure-number">Figura 2: </span>En yakutsk la nieve es muy frecuente, razón por la cual sus temperaturas suelen ser extremas en determinados períodos</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org35d9469" class="outline-3">
+<h3 id="org35d9469"><span class="section-number-3">3.3.</span> Además de :</h3>
+<div class="outline-text-3" id="text-3-3">
+<ul class="org-ul">
+<li>Sus condiciones climáticas extremas, ideales para analizar grandes variaciones de temperatura, presión y humedad.</li>
+<li>La disponibilidad de datos abiertos en el API de OpenWeatherMap. ( consultamos antes de elegor la ciudad)</li>
+<li>Es un caso de estudio interesante por la forma en que sus habitantes se adaptan a cambios climáticos tan drásticos.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+<div id="outline-container-org1036802" class="outline-2">
+<h2 id="org1036802"><span class="section-number-2">4.</span> Uso de editores de texto en el proyecto</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Para el desarrollo de este proyecto hemos  utilizado dos editores de texto en consola: <b><b>Emacs</b></b> y <b><b>Nano</b></b>.
+</p>
+</div>
+
+<div id="outline-container-orgc07cd46" class="outline-3">
+<h3 id="orgc07cd46"><span class="section-number-3">4.1.</span> Emacs</h3>
+<div class="outline-text-3" id="text-4-1">
+<ul class="org-ul">
+<li>Lo empleamos  principalmente para trabajar con <b><b>Org Mode</b></b>, ya que nos  permitió:
+<ul class="org-ul">
+<li>Organizar toda la información y la documentación del proyecto.</li>
+<li>Generar automáticamente el sitio web (`index.html`) a partir del archivo `index.org`.</li>
+<li>Integrar gráficos, tablas y bloques de código en un mismo documento de forma ordenada y clara.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org5f760fd" class="outline-3">
+<h3 id="org5f760fd"><span class="section-number-3">4.2.</span> Nano</h3>
+<div class="outline-text-3" id="text-4-2">
+<ul class="org-ul">
+<li>Utilisamos este editor de texto para realizar modificaciones rápidas en scripts y archivos de configuración directamente desde la terminal.</li>
+<li>La verdad fue bastante sencillo de manejar ya que nos  permitió editar archivos como:
+<ul class="org-ul">
+<li>`get-weather.sh`</li>
+<li>`graficas.py`</li>
+<li>La configuración del `crontab`</li>
+</ul></li>
+<li>Todo esto sin necesidad de abrir una interfaz demasiado compleja para nuestro proyecto</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org640964d" class="outline-2">
+<h2 id="org640964d"><span class="section-number-2">5.</span> Comandos de Linux utilizados en el proyecto</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Durante el desarrollo del proyecto, utilizamos diversos comandos de Linux que nos ayudaron a crear, organizar y automatizar todo el flujo de trabajo. A continuación, se listan con su respectiva función:
+</p>
+</div>
+
+<div id="outline-container-org3089590" class="outline-3">
+<h3 id="org3089590"><span class="section-number-3">5.1.</span> Comandos que usamos con respecto a la navegación y administración de carpetas</h3>
+<div class="outline-text-3" id="text-5-1">
+<ul class="org-ul">
+<li>`ls`  
+Lista los archivos y carpetas en el directorio actual.</li>
+
+<li>`ls -l`  
+Lista el contenido con detalles (permisos, propietario, tamaño, fecha).</li>
+
+<li>`tree`  
+Muestra toda la estructura de carpetas y archivos en forma de árbol.</li>
+
+<li>`cd &lt;carpeta&gt;`  
+Permite moverse entre carpetas (ejemplo: `cd YakutskWeather`).</li>
+
+<li>`mkdir &lt;nombre&gt;`  
+Crea una nueva carpeta (ejemplo: `mkdir images`).</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org9d8c9d6" class="outline-3">
+<h3 id="org9d8c9d6"><span class="section-number-3">5.2.</span> Comandos que usamos  para ver y editar archivos</h3>
+<div class="outline-text-3" id="text-5-2">
+<ul class="org-ul">
+<li>`nano &lt;archivo&gt;`  
+Editor de texto sencillo en terminal para hacer cambios rápidos (ejemplo: `nano get-weather.sh`).</li>
+
+<li>`emacs &lt;archivo&gt;`  
+Editor avanzado que usamos principalmente para trabajar con `index.org` y generar el sitio web.</li>
+
+<li>`cat &lt;archivo&gt;`  
+Muestra el contenido completo de un archivo (ejemplo: `cat output.log`).</li>
+
+<li>`tail -n 10 &lt;archivo&gt;`  
+Muestra las últimas 10 líneas de un archivo (muy útil para revisar el CSV).</li>
+
+<li>`chmod +x &lt;archivo&gt;`  
+Da permisos de ejecución a un archivo (ejemplo: `chmod +x get-weather.sh`).</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org7a9e82d" class="outline-3">
+<h3 id="org7a9e82d"><span class="section-number-3">5.3.</span> Comandos relacionados con scripts y automatización usados</h3>
+<div class="outline-text-3" id="text-5-3">
+<ul class="org-ul">
+<li>`./get-weather.sh`  
+Ejecuta el script principal que consulta la API, genera las gráficas y actualiza el sitio web.</li>
+
+<li>`bash build.sh`  
+Reconstruye el sitio web llamando a Emacs en modo batch para exportar `index.org` a `index.html`.</li>
+
+<li>`crontab -l`  
+Lista las tareas automáticas programadas con <b>cron</b>.</li>
+
+<li>`crontab -e`  
+Abre el editor para agregar o modificar tareas automáticas.</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org979459b" class="outline-3">
+<h3 id="org979459b"><span class="section-number-3">5.4.</span> Comandos de copia y organización que se usaron</h3>
+<div class="outline-text-3" id="text-5-4">
+<ul class="org-ul">
+<li>`cp &lt;origen&gt; &lt;destino&gt;`  
+Copia archivos de un lugar a otro. Ejemplo:
+<ul class="org-ul">
+<li>`cp images/*.png weather-site/content/images/`</li>
+<li>Copiamos las imágenes generadas a las carpetas del sitio web.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgae40f59" class="outline-3">
+<h3 id="orgae40f59"><span class="section-number-3">5.5.</span> Comandos de servicios del sistema usados</h3>
+<div class="outline-text-3" id="text-5-5">
+<ul class="org-ul">
+<li>`sudo apt install tree`  
+Instala el comando `tree` para visualizar estructuras de carpetas.</li>
+
+<li>`sudo systemctl status cron`  
+Verifica si el servicio de <b>cron</b> (automatizador) está activo.</li>
+
+<li>`sudo systemctl start cron`  
+Inicia el servicio <b>cron</b> si está detenido.</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org83bd0df" class="outline-3">
+<h3 id="org83bd0df"><span class="section-number-3">5.6.</span> Comandos para ejecutar Python ( Aunque Emacs tambièn fue usado para generar desde ahi la tabla de datos que se muestra al final de este trabajo)</h3>
+<div class="outline-text-3" id="text-5-6">
+<ul class="org-ul">
+<li>`python3 &lt;archivo.py&gt;`  
+Ejecuta scripts en Python. Ejemplo:
+<ul class="org-ul">
+<li>`python3 get<sub>weather.py</sub>`</li>
+<li>`python3 graficas.py`</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orga825d5b" class="outline-2">
+<h2 id="orga825d5b"><span class="section-number-2">6.</span> Flujo general de nuestro proyecto</h2>
+<div class="outline-text-2" id="text-6">
+<ol class="org-ol">
+<li>Se consulta la API de OpenWeatherMap → Se guardan los datos en un archivo CSV. ( cuyo nombre dado es : clima-yakutsk-hoy)</li>
+<li>Se generan las gráficas a partir de los datos recolectados.</li>
+<li>Se copian las imágenes al sitio web.</li>
+<li>Se reconstruye automáticamente el sitio web (`index.html`) cada 15 minutos gracias a <b>crontab</b>.</li>
+</ol>
+
+<p>
+El proyecto fue creado en `/home/edison/YakutskWeather/`. (Dentro del subsistema de windows para Linux WSL)
+</p>
+</div>
+
+<div id="outline-container-org56ee676" class="outline-3">
+<h3 id="org56ee676"><span class="section-number-3">6.1.</span> Estructura de carpetas y archivos ( tree ~/YakutskWeather)</h3>
+<div class="outline-text-3" id="text-6-1">
+<div class="org-src-container">
+<pre class="src src-shell">/home/edison/YakutskWeather
+&#9500;&#9472;&#9472; clima-yakutsk-hoy.csv          <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Archivo CSV con los datos clim&#225;ticos
+</span>&#9500;&#9472;&#9472; get_weather.py                 <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Script en Python que consulta la API y guarda datos
+</span>&#9500;&#9472;&#9472; graficas.py                    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Script en Python que genera las gr&#225;ficas
+</span>&#9500;&#9472;&#9472; get-weather.sh                 <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Script en Bash que coordina todo el flujo
+</span>&#9500;&#9472;&#9472; images/                        <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Carpeta temporal con im&#225;genes generadas
+</span>&#9500;&#9472;&#9472; output.log                     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Log de ejecuciones autom&#225;ticas (Crontab)
+</span>&#9492;&#9472;&#9472; weather-site/                  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Sitio web
+</span>    &#9500;&#9472;&#9472; content/                   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Archivos fuente (Org Mode e im&#225;genes)
+</span>    &#9474;   &#9500;&#9472;&#9472; index.org              <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Archivo principal con explicaciones, tablas y gr&#225;ficas
+</span>    &#9474;   &#9492;&#9472;&#9472; images/                <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Im&#225;genes para exportaci&#243;n Org Mode
+</span>    &#9500;&#9472;&#9472; public/                    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Resultado final (HTML e im&#225;genes)
+</span>    &#9474;   &#9500;&#9472;&#9472; index.html             <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">P&#225;gina web generada
+</span>    &#9474;   &#9492;&#9472;&#9472; images/                <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Im&#225;genes visibles en la web
+</span>    &#9500;&#9472;&#9472; build.sh                   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Script que reconstruye el sitio web
+</span>    &#9492;&#9472;&#9472; build-site.el              <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Configuraci&#243;n de exportaci&#243;n de Emacs</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+
+<div id="outline-container-orgd78718d" class="outline-2">
+<h2 id="orgd78718d"><span class="section-number-2">7.</span> Scripts principales</h2>
+<div class="outline-text-2" id="text-7">
+</div>
+<div id="outline-container-orgf0535ee" class="outline-3">
+<h3 id="orgf0535ee"><span class="section-number-3">7.1.</span> Script Python: get<sub>weather.py</sub></h3>
+<div class="outline-text-3" id="text-7-1">
+<ul class="org-ul">
+<li>Este script desarrollado lo que hace es  consultar el API de OpenWeatherMap, procesa el JSON y guarda los datos en formato CSV con las columnas relevantes.</li>
+<li>Se incluyen datos como temperatura, humedad, presión, viento, lluvia y nieve.</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-python"><span style="font-weight: bold;">import</span> requests
+<span style="font-weight: bold;">import</span> csv
+<span style="font-weight: bold;">from</span> datetime <span style="font-weight: bold;">import</span> datetime
+<span style="font-weight: bold;">import</span> os
+
+<span style="font-weight: bold; font-style: italic;">API_KEY</span> = <span style="font-style: italic;">"fa11a2b9e65ce64d031a10e33fdb72a9"</span>
+<span style="font-weight: bold; font-style: italic;">CITY</span> = <span style="font-style: italic;">"Yakutsk"</span>
+<span style="font-weight: bold; font-style: italic;">URL</span> = f<span style="font-style: italic;">"http://api.openweathermap.org/data/2.5/weather?q=</span>{CITY}<span style="font-style: italic;">&amp;appid=</span>{API_KEY}<span style="font-style: italic;">&amp;units=metric"</span>
+
+<span style="font-weight: bold; font-style: italic;">file_path</span> = <span style="font-style: italic;">"clima-yakutsk-hoy.csv"</span>
+<span style="font-weight: bold; font-style: italic;">file_exists</span> = os.path.isfile(file_path)
+
+<span style="font-weight: bold; font-style: italic;">response</span> = requests.get(URL)
+<span style="font-weight: bold; font-style: italic;">data</span> = response.json()
+
+<span style="font-weight: bold; font-style: italic;">fieldnames</span> = [
+    <span style="font-style: italic;">'datetime'</span>, <span style="font-style: italic;">'temp'</span>, <span style="font-style: italic;">'feels_like'</span>, <span style="font-style: italic;">'temp_min'</span>, <span style="font-style: italic;">'temp_max'</span>,
+    <span style="font-style: italic;">'humidity'</span>, <span style="font-style: italic;">'pressure'</span>, <span style="font-style: italic;">'wind_speed'</span>, <span style="font-style: italic;">'clouds'</span>,
+    <span style="font-style: italic;">'weather_main'</span>, <span style="font-style: italic;">'weather_description'</span>, <span style="font-style: italic;">'rain_1h'</span>, <span style="font-style: italic;">'snow_1h'</span>
+]
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">open</span>(file_path, <span style="font-style: italic;">'a'</span>, newline=<span style="font-style: italic;">''</span>, encoding=<span style="font-style: italic;">'utf-8'</span>) <span style="font-weight: bold;">as</span> csvfile:
+    <span style="font-weight: bold; font-style: italic;">writer</span> = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+    <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">not</span> file_exists:
+        writer.writeheader()
+
+    writer.writerow({
+        <span style="font-style: italic;">'datetime'</span>: datetime.now().isoformat(),
+        <span style="font-style: italic;">'temp'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'temp'</span>),
+        <span style="font-style: italic;">'feels_like'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'feels_like'</span>),
+        <span style="font-style: italic;">'temp_min'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'temp_min'</span>),
+        <span style="font-style: italic;">'temp_max'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'temp_max'</span>),
+        <span style="font-style: italic;">'humidity'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'humidity'</span>),
+        <span style="font-style: italic;">'pressure'</span>: data.get(<span style="font-style: italic;">'main'</span>, {}).get(<span style="font-style: italic;">'pressure'</span>),
+        <span style="font-style: italic;">'wind_speed'</span>: data.get(<span style="font-style: italic;">'wind'</span>, {}).get(<span style="font-style: italic;">'speed'</span>),
+        <span style="font-style: italic;">'clouds'</span>: data.get(<span style="font-style: italic;">'clouds'</span>, {}).get(<span style="font-style: italic;">'all'</span>),
+        <span style="font-style: italic;">'weather_main'</span>: data.get(<span style="font-style: italic;">'weather'</span>, [{}])[0].get(<span style="font-style: italic;">'main'</span>),
+        <span style="font-style: italic;">'weather_description'</span>: data.get(<span style="font-style: italic;">'weather'</span>, [{}])[0].get(<span style="font-style: italic;">'description'</span>),
+        <span style="font-style: italic;">'rain_1h'</span>: data.get(<span style="font-style: italic;">'rain'</span>, {}).get(<span style="font-style: italic;">'1h'</span>, 0),
+        <span style="font-style: italic;">'snow_1h'</span>: data.get(<span style="font-style: italic;">'snow'</span>, {}).get(<span style="font-style: italic;">'1h'</span>, 0)
+    })
+
+<span style="font-weight: bold;">print</span>(<span style="font-style: italic;">"Datos del clima guardados correctamente."</span>)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org2aac3eb" class="outline-3">
+<h3 id="org2aac3eb"><span class="section-number-3">7.2.</span> graficas.py</h3>
+<div class="outline-text-3" id="text-7-2">
+<ul class="org-ul">
+<li><p>
+Lee el CSV y genera las gráficas (temperatura, presión, lluvia, viento, nieve), a partir de los datos del CSV
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python">
+<span style="font-weight: bold;">import</span> pandas <span style="font-weight: bold;">as</span> pd
+<span style="font-weight: bold;">import</span> matplotlib.pyplot <span style="font-weight: bold;">as</span> plt
+
+<span style="font-weight: bold; font-style: italic;">df</span> = pd.read_csv(<span style="font-style: italic;">"clima-yakutsk-hoy.csv"</span>)
+<span style="font-weight: bold; font-style: italic;">df</span>[<span style="font-style: italic;">'datetime'</span>] = pd.to_datetime(df[<span style="font-style: italic;">'datetime'</span>])
+
+plt.figure(figsize=(8,5))
+plt.plot(df[<span style="font-style: italic;">'datetime'</span>], df[<span style="font-style: italic;">'temp'</span>], marker=<span style="font-style: italic;">'o'</span>)
+plt.title(<span style="font-style: italic;">'Temperatura en Yakutsk'</span>)
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig(<span style="font-style: italic;">"images/temperature.png"</span>)
+plt.clf()
+
+plt.plot(df[<span style="font-style: italic;">'datetime'</span>], df[<span style="font-style: italic;">'pressure'</span>], color=<span style="font-style: italic;">'green'</span>)
+plt.title(<span style="font-style: italic;">'Presi&#243;n atmosf&#233;rica en Yakutsk'</span>)
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig(<span style="font-style: italic;">"images/presion.png"</span>)
+plt.clf()
+
+plt.plot(df[<span style="font-style: italic;">'datetime'</span>], df[<span style="font-style: italic;">'rain_1h'</span>], color=<span style="font-style: italic;">'blue'</span>)
+plt.title(<span style="font-style: italic;">'Lluvia en la &#250;ltima hora'</span>)
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig(<span style="font-style: italic;">"images/lluvia.png"</span>)
+plt.clf()
+
+plt.plot(df[<span style="font-style: italic;">'datetime'</span>], df[<span style="font-style: italic;">'wind_speed'</span>], color=<span style="font-style: italic;">'purple'</span>)
+plt.title(<span style="font-style: italic;">'Velocidad del viento en Yakutsk'</span>)
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig(<span style="font-style: italic;">"images/viento.png"</span>)
+plt.clf()
+
+plt.plot(df[<span style="font-style: italic;">'datetime'</span>], df[<span style="font-style: italic;">'snow_1h'</span>], color=<span style="font-style: italic;">'cyan'</span>)
+plt.title(<span style="font-style: italic;">'Nieve en la &#250;ltima hora'</span>)
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig(<span style="font-style: italic;">"images/nieve.png"</span>)
+plt.clf()
+
+</pre>
+</div></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org4483140" class="outline-3">
+<h3 id="org4483140"><span class="section-number-3">7.3.</span> get-weather.sh</h3>
+<div class="outline-text-3" id="text-7-3">
+<ul class="org-ul">
+<li>Activa el entorno de Conda/Mamba (base).Para que Python y las librerías necesarias (requests, pandas, matplotlib, etc.) estén disponibles en nuestro proyecto</li>
+<li>Ejecuta el script get<sub>weather.py</sub></li>
+<li>Ejecuta el script graficas.py</li>
+<li>Copia las imágenes a las carpetas del sitio web</li>
+<li>Para que se vean en el HTML, copia todas las imágenes generadas a:</li>
+</ul>
+
+<p>
+weather-site/content/images/ (Org Mode necesita esto para exportar)
+</p>
+
+<p>
+weather-site/public/images/ (la web las muestra desde aquí)
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell"><span style="font-weight: bold; font-style: italic;">#</span><span style="font-weight: bold; font-style: italic;">!/usr/bin/</span><span style="font-weight: bold;">env</span><span style="font-weight: bold; font-style: italic;"> bash
+</span>source ~/miniconda3/etc/profile.d/conda.sh
+conda activate base
+
+python3 get_weather.py
+python3 graficas.py
+
+cp images/*.png weather-site/content/images/
+cp images/*.png weather-site/public/images/
+
+<span style="font-weight: bold;">cd</span> weather-site
+bash build.sh
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org91a1f9d" class="outline-3">
+<h3 id="org91a1f9d"><span class="section-number-3">7.4.</span> Automatización con crontab ( Parte fundamental e importante del proyecto)</h3>
+<div class="outline-text-3" id="text-7-4">
+<p>
+Crontab se usa para automatizar la ejecución periódica de todo el flujo de recolección de datos, generación de gráficas y actualización del sitio web. Es decir, se encarga de que el sitio web se mantenga funcionando automáticamente sin tener  que ejecutarlo manualmente cada vez desde el propio  emacs o desde WSL.
+Ahora bien,Algo que debiamos saber para hacer nuestro proyecto, es como hacer que interactuara el crontab con el resto de archivos de nuestro proyecto, dado que si bien teniamos los scripts desarrollados, lo datos mostrados se mantenian estáticos, razon por la cual usamos el ejemplo de comando dado por el ingeniero en el archivo, el cual se muestra a continuación:
+ cabe aclarar : ( en nuestro proyecto este archivo de denomina: outpout.log )
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell">
+*/15 * * * * cd /home/edison/YakutskWeather &amp;&amp; ./get-weather.sh &gt;&gt; output.log 2&gt;&amp;1
+</pre>
+</div>
+
+<ul class="org-ul">
+<li>Ahora, una vez establecimos el tiempo en el cual se iban  a "actualizar" los datos de las variables climatológicas, asi como las imagenes y regeneración de la página web, logramos entender que:</li>
+
+<li>Cada 15 minutos, el crontab llama a get-weather.sh.</li>
+
+<li>get-weather.sh actualiza el CSV, genera gráficas y luego ejecuta build.sh.</li>
+
+<li>build.sh usa build-site.el para regenerar el index.html con datos actualizados.</li>
+
+<li><p>
+Al abrir la pagina web (public/index.html), vemos  las gráficas y tablas nuevas.
+</p>
+
+<p>
+Cabe señalar que los archivos buil-site.el y build.sh fueron proporcionados por el ingeniero en el aula Virtual de la asignatura.
+</p></li>
+</ul>
+</div>
+</div>
+</div>
+
+
+<div id="outline-container-org922ebc4" class="outline-2">
+<h2 id="org922ebc4"><span class="section-number-2">8.</span> Generación del sitio web</h2>
+<div class="outline-text-2" id="text-8">
+<ol class="org-ol">
+<li>`build.sh`: Usa Emacs en modo batch para exportar el `index.org` a `index.html`.</li>
+<li>`build-site.el`: Configura la exportación indicando carpetas `content/` y `public/`.</li>
+</ol>
+
+<div class="org-src-container">
+<pre class="src src-shell"><span style="font-weight: bold; font-style: italic;">#</span><span style="font-weight: bold; font-style: italic;">!/usr/bin/</span><span style="font-weight: bold;">env</span><span style="font-weight: bold; font-style: italic;"> bash
+</span>emacs --batch -l ./build-site.el --eval <span style="font-style: italic;">"(org-publish-all t)"</span>
+</pre>
+</div>
+</div>
+
+
+<div id="outline-container-org702b391" class="outline-3">
+<h3 id="org702b391"><span class="section-number-3">8.1.</span> ¿Por qué hemos creado varias carpetas de imágenes?</h3>
+<div class="outline-text-3" id="text-8-1">
+<p>
+Bueno teniamos un problema con la actualización automática de las imagenes en la página web de forma directa , razòn por la cual decidimos implementar:
+</p>
+
+<ul class="org-ul">
+<li><b><b>images/</b></b>: Esto con el fin de que aquí se generen temporalmente las gráficas desde Python.</li>
+<li><b><b>weather-site/content/images/</b></b>: Nos dimos cuenta de que Org Mode necesita estas imágenes para poder exportarlas en el `index.org`.</li>
+<li><b><b>weather-site/public/images/</b></b>: Son las imágenes finales visibles en la web, que se van actualizando</li>
+</ul>
+
+<p>
+Ya con esos cambios en la estructura del proyecto, pudimos automatizar la generación de las gráficas de las variables climatológicas en tiempo real. (Se puede mejorar en el futuro)
+</p>
+
+
+<p>
+cd ~/YakutskWeather/weather-site
+bash build.sh
+#+end<sub>src</sub>
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgaa70efc" class="outline-2">
+<h2 id="orgaa70efc"><span class="section-number-2">9.</span> Visualización de Resultados</h2>
+<div class="outline-text-2" id="text-9">
+</div>
+<div id="outline-container-org4d2d7aa" class="outline-3">
+<h3 id="org4d2d7aa"><span class="section-number-3">9.1.</span> Gráficas Generadas</h3>
+<div class="outline-text-3" id="text-9-1">
+<ul class="org-ul">
+<li><p>
+<b><b>Temperatura en Yakutsk  vs Tiempo</b></b>
+</p></li>
+</ul>
+
+<div id="orgfff40af" class="figure">
+<p><img src="images/temperature.png" alt="temperature.png" />
+</p>
+</div>
+
+<ul class="org-ul">
+<li><p>
+<b><b>Presión en Yakutsk  vs Tiempo</b></b>
+</p></li>
+</ul>
+
+<div id="orgc27ea61" class="figure">
+<p><img src="images/presion.png" alt="presion.png" />
+</p>
+</div>
+
+<ul class="org-ul">
+<li><p>
+<b><b>Lluvia en Yakutsk vs Tiempo</b></b>
+</p></li>
+</ul>
+
+<div id="orga2a970e" class="figure">
+<p><img src="images/lluvia.png" alt="lluvia.png" />
+</p>
+</div>
+
+<ul class="org-ul">
+<li><p>
+<b><b>Velocidad del Viento en Yakutsk vs Tiempo</b></b>
+</p></li>
+</ul>
+
+<div id="org2d10fd4" class="figure">
+<p><img src="images/viento.png" alt="viento.png" />
+</p>
+</div>
+
+<ul class="org-ul">
+<li><p>
+<b><b>Nieve en Yakutsk  vs Tiempo</b></b>
+</p></li>
+</ul>
+
+<div id="org4cc3b18" class="figure">
+<p><img src="images/nieve.png" alt="nieve.png" />
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org39f4552" class="outline-2">
+<h2 id="org39f4552"><span class="section-number-2">10.</span> Tabla de Datos Recientes (Últimos 10 registros)</h2>
+<div class="outline-text-2" id="text-10">
+<p>
+La siguiente tabla se actualiza automáticamente con los datos más recientes de Yakutsk.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><span style="font-weight: bold;">import</span> pandas <span style="font-weight: bold;">as</span> pd
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Leer el CSV con los datos
+</span><span style="font-weight: bold; font-style: italic;">df</span> = pd.read_csv(<span style="font-style: italic;">"/home/edison/YakutskWeather/clima-yakutsk-hoy.csv"</span>)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Seleccionar columnas
+</span><span style="font-weight: bold; font-style: italic;">columnas</span> = [<span style="font-style: italic;">"datetime"</span>, <span style="font-style: italic;">"temp"</span>, <span style="font-style: italic;">"humidity"</span>, <span style="font-style: italic;">"pressure"</span>, <span style="font-style: italic;">"wind_speed"</span>, <span style="font-style: italic;">"rain_1h"</span>, <span style="font-style: italic;">"snow_1h"</span>]
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Tomar los &#250;ltimos 10 registros
+</span><span style="font-weight: bold; font-style: italic;">tabla</span> = df[columnas].tail(10)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Regresar la tabla como lista (Org Mode la interpreta como tabla)
+</span><span style="font-weight: bold;">return</span> [tabla.columns.tolist()] + tabla.values.tolist()
+</pre>
+</div>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">datetime</td>
+<td class="org-right">temp</td>
+<td class="org-right">humidity</td>
+<td class="org-right">pressure</td>
+<td class="org-right">wind<sub>speed</sub></td>
+<td class="org-right">rain<sub>1h</sub></td>
+<td class="org-right">snow<sub>1h</sub></td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T13:15:02.967455</td>
+<td class="org-right">14.98</td>
+<td class="org-right">94</td>
+<td class="org-right">1006</td>
+<td class="org-right">1</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T13:30:02.656305</td>
+<td class="org-right">14.98</td>
+<td class="org-right">94</td>
+<td class="org-right">1006</td>
+<td class="org-right">1</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T13:45:02.579003</td>
+<td class="org-right">14.98</td>
+<td class="org-right">94</td>
+<td class="org-right">1006</td>
+<td class="org-right">1</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T14:00:02.568471</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">2</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T14:15:03.084321</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">2</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T14:30:02.865344</td>
+<td class="org-right">13.98</td>
+<td class="org-right">94</td>
+<td class="org-right">1006</td>
+<td class="org-right">2</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T14:45:02.475560</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">3</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T15:00:03.064525</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">3</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T15:15:02.992810</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">3</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+
+<tr>
+<td class="org-left">2025-08-03T15:30:02.897663</td>
+<td class="org-right">14.98</td>
+<td class="org-right">88</td>
+<td class="org-right">1006</td>
+<td class="org-right">3</td>
+<td class="org-right">0</td>
+<td class="org-right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="outline-container-org2b77cce" class="outline-2">
+<h2 id="org2b77cce"><span class="section-number-2">11.</span> Conclusión a la que llegamos:</h2>
+<div class="outline-text-2" id="text-11">
+<ul class="org-ul">
+<li>Durante el proyecto nos topamos con varios retos que nos hicieron investigar bastante y adaptarnos sobre la marcha. Uno de los más complicados fue hacer que los scripts funcionen bien con crontab, porque nos dimos cuenta de que necesitaban rutas completas y permisos adecuados. También tuvimos problemas al trabajar con Emacs y los bloques de código en Org Mode, sobre todo al mezclar Shell y Python. Otra dificultad fue organizar bien las carpetas del proyecto para que todo se conecte correctamente: los datos, los gráficos y el sitio web. A pesar de todo, al ir solucionando estos problemas mejoramos mucho nuestras habilidades para depurar errores y mantener el orden. En general, todos estos desafíos nos ayudaron a aprender más y a trabajar mejor en equipo.</li>
+<li>Al analizar el clima de Yakutsk, nos dimos cuenta de lo extremo que puede ser vivir en una de las ciudades más frías del mundo ( Aunque lo raro es que en las gráficas se ve que puede llegar a alcanzar altas temperaturas). Gracias a los datos que obtuvimos con la API, pudimos ver cómo cambian variables como la temperatura, la presión, el viento o la humedad a lo largo del día. Algo que nos llamó mucho la atención fue la gran diferencia entre el clima de esta ciudad y el de las nuestras, y cómo esos datos se reflejan claramente en las gráficas que generamos.</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgc015e33" class="outline-2">
+<h2 id="orgc015e33"><span class="section-number-2">12.</span> Anexos:</h2>
+<div class="outline-text-2" id="text-12">
+<ul class="org-ul">
+<li><p>
+Consideramos importante anexar algunos prompts que le pedimos a la IA para la realización de este proyecto mas que todo en la parte de conceptos:
+</p></li>
+</ul>
+
+<div id="org51a19c8" class="figure">
+<p><img src="images/prompt.png" alt="prompt.png" />
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org542eaa4" class="outline-2">
+<h2 id="org542eaa4"><span class="section-number-2">13.</span> Referencias</h2>
+<div class="outline-text-2" id="text-13">
+<p>
+Página para obtener API:
+</p>
+
+<ul class="org-ul">
+<li><a href="https://openweathermap.org/current">https://openweathermap.org/current</a></li>
+</ul>
+
+<p>
+Link del repositorio de GitHUb:
+</p>
+
+<ul class="org-ul">
+<li><a href="https://github.com/edisonsoto-123/WaterCity">https://github.com/edisonsoto-123/WaterCity</a></li>
+</ul>
+
+<p>
+Fuente consultada para profundizar en los comandos de Linux:
+</p>
+
+<ul class="org-ul">
+<li><a href="https://www.freecodecamp.org/espanol/news/comandos-de-linux/">https://www.freecodecamp.org/espanol/news/comandos-de-linux/</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Fecha: 2025-10-04</p>
+<p class="author">Autor: Edison Soto, Miguel Molina, Alisson Quimbita</p>
+<p class="date">Created: 2025-08-03 Sun 15:45</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+#+options: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+options: author:t broken-links:nil c:nil creator:nil
+#+options: d:(not "LOGBOOK") date:t e:t email:nil expand-links:t f:t
+#+options: inline:t num:t p:nil pri:nil prop:nil stat:t tags:t
+#+options: tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+title: Proyecto ICCD332 Arquitectura de Computadores
+#+date: 2025-10-02
+#+author: Edison Soto
+#+email: edison@epn.edu.ec
+#+language: es
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.7.5)
+
+City Weather APP: Yakutsk
+
+Este es el proyecto de fin de semestre donde se recolectan datos climáticos de la ciudad de Yakutsk, Rusia.
+
+* 1. Estructura del Proyecto
+
+El proyecto fue creado en `/home/edison/YakutskWeather/`.
+
+Contiene scripts Python, un ejecutable Bash, un CSV de clima, y este sitio web generado con Emacs Org Mode.
+
+* 2. Formulación del Problema
+
+Consultar el API de OpenWeatherMap para Yakutsk y guardar los resultados en `clima-yakutsk-hoy.csv` cada 15 minutos.
+
+* 3. Código Fuente y Funciones Principales
+
+** 3.1 Script Python: get_weather.py
+
+Este script consulta el API de OpenWeatherMap, procesa el JSON y guarda los datos en formato CSV con las columnas relevantes.
+
+#+begin_src python :exports both
+import requests
+import csv
+from datetime import datetime
+import os
+
+API_KEY = "TU_API_KEY_AQUI"
+CITY = "Yakutsk"
+URL = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=metric"
+
+file_path = "clima-yakutsk-hoy.csv"
+file_exists = os.path.isfile(file_path)
+
+response = requests.get(URL)
+data = response.json()
+
+fieldnames = [
+    'datetime', 'temp', 'feels_like', 'temp_min', 'temp_max',
+    'humidity', 'pressure', 'wind_speed', 'clouds',
+    'weather_main', 'weather_description', 'rain_1h', 'snow_1h'
+]
+
+with open(file_path, 'a', newline='', encoding='utf-8') as csvfile:
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+    if not file_exists:
+        writer.writeheader()
+
+    writer.writerow({
+        'datetime': datetime.now().isoformat(),
+        'temp': data.get('main', {}).get('temp'),
+        'feels_like': data.get('main', {}).get('feels_like'),
+        'temp_min': data.get('main', {}).get('temp_min'),
+        'temp_max': data.get('main', {}).get('temp_max'),
+        'humidity': data.get('main', {}).get('humidity'),
+        'pressure': data.get('main', {}).get('pressure'),
+        'wind_speed': data.get('wind', {}).get('speed'),
+        'clouds': data.get('clouds', {}).get('all'),
+        'weather_main': data.get('weather', [{}])[0].get('main'),
+        'weather_description': data.get('weather', [{}])[0].get('description'),
+        'rain_1h': data.get('rain', {}).get('1h', 0),
+        'snow_1h': data.get('snow', {}).get('1h', 0)
+    })
+
+print("Datos del clima guardados correctamente.")
+#+end_src
+
+** 3.2 Script Bash: get-weather.sh
+
+Automatiza la captura, generación de gráficas y reconstrucción del sitio web.
+
+#+begin_src shell :exports both
+#!/usr/bin/env bash
+# Script completo: captura clima, genera gráficas y reconstruye sitio web
+
+# Cargar entorno de conda
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate base
+
+# Ejecutar script de captura
+python3 ~/YakutskWeather/get_weather.py
+
+# Generar gráficas
+python3 ~/YakutskWeather/graficas.py
+
+# Copiar imágenes al sitio (content y public)
+cp -v ~/YakutskWeather/images/*.png ~/YakutskWeather/weather-site/content/images/
+cp -v ~/YakutskWeather/images/*.png ~/YakutskWeather/weather-site/public/images/
+
+# Reconstruir el sitio
+cd ~/YakutskWeather/weather-site
+bash build.sh
+#+end_src
+
+** 3.3 Script Python: graficas.py
+
+Lee el CSV y genera las gráficas de temperatura, presión, lluvia, viento y nieve.
+
+#+begin_src python :exports both
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("clima-yakutsk-hoy.csv")
+df['datetime'] = pd.to_datetime(df['datetime'])
+
+plt.figure(figsize=(8,5))
+plt.plot(df['datetime'], df['temp'], marker='o')
+plt.title('Temperatura en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/temperature.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['pressure'], color='green')
+plt.title('Presión atmosférica en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/presion.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['rain_1h'], color='blue')
+plt.title('Lluvia en la última hora')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/lluvia.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['wind_speed'], color='purple')
+plt.title('Velocidad del viento en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/viento.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['snow_1h'], color='cyan')
+plt.title('Nieve en la última hora')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/nieve.png")
+plt.clf()
+#+end_src
+
+* 4. Visualización de Resultados
+
+** Gráficas Generadas
+
+- **Temperatura vs Tiempo**
+[[file:images/temperature.png]]
+
+- **Presión vs Tiempo**
+[[file:images/presion.png]]
+
+- **Lluvia vs Tiempo**
+[[file:images/lluvia.png]]
+
+- **Velocidad del Viento vs Tiempo**
+[[file:images/viento.png]]
+
+- **Nieve en la Última Hora vs Tiempo**
+[[file:images/nieve.png]]
+
+** Tabla de Datos Recientes (Últimos 10 registros)
+
+La siguiente tabla se actualiza automáticamente con los datos más recientes de Yakutsk.
+
+#+begin_src python :results value table :exports both
+import pandas as pd
+
+df = pd.read_csv("/home/edison/YakutskWeather/clima-yakutsk-hoy.csv")
+
+columnas = ["datetime", "temp", "humidity", "pressure", "wind_speed", "rain_1h", "snow_1h"]
+tabla = df[columnas].tail(10)
+
+[tabla.columns.tolist()] + tabla.values.tolist()
+#+end_src
+
+* 5. Configuración del Cron (Automatización)
+
+El archivo `crontab` ejecuta `get-weather.sh` cada 15 minutos para actualizar datos, gráficas y sitio:
+
+#+begin_src shell :exports both
+*/15 * * * * cd /home/edison/YakutskWeather && ./get-weather.sh >> output.log 2>&1
+#+end_src
+
+* 6. Referencias
+
+- https://openweathermap.org/current
+
+- https://github.com/edisonsoto-123/WaterCity
+

@@ -1,0 +1,4 @@
+# Ignorar solo archivos temporales del sistema
+*~
+*.swp
+__pycache__/

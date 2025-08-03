@@ -1,0 +1,437 @@
+#+options: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+options: author:t broken-links:nil c:nil creator:nil
+#+options: d:(not "LOGBOOK") date:t e:t email:nil expand-links:t f:t
+#+options: inline:t num:t p:nil pri:nil prop:nil stat:t tags:t
+#+options: tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+title: Proyecto 2DO Bimestre ICCD332 Arquitectura de Computadores
+#+date: 2025-10-04
+#+author: Edison Soto, Miguel Molina, Alisson Quimbita
+#+email: edison@epn.edu.ec, miguel.molina@epn.edu.ec, alisson.quimbita@epn.edu.ec
+#+language: es
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.7.5)
+
+* City Weather APP: Yakutsk
+Este proyecto tiene como objetivo **consultar datos climáticos en tiempo real** de la ciudad de *Yakutsk* usando la API de OpenWeatherMap, almacenarlos y generar un **sitio web automatizado** que muestra gráficas y tablas, todo esto a partir de generar nuestra APY en el sitio web mencionado por el ingeniero en clases y de desarrollar un Script en phyton para recojer esos datos de la APY
+
+* Formulación del Problema
+
+Consultar el API de OpenWeatherMap para Yakutsk y guardar los resultados en `clima-yakutsk-hoy.csv` cada 15 minutos.
+
+* Contexto de la ciudad analizada: Yakutsk
+
+** Ubicación geográfica
+Yakutsk es una ciudad ubicada en el noreste de Rusia, en la región de Siberia, a orillas del río Lena. Es la capital de la República de Sajá (Yakutia) y está situada en una de las zonas más frías del planeta.
+
+#+caption: Mapa de ubicación de Yakutsk en Rusia
+[[file:images/mapa.png]]
+** Primero por su clima:
+- Yakutsk es conocida como una de las **ciudades más frías del mundo**.  
+- Durante el invierno, las temperaturas pueden descender hasta los **-50 °C**, mientras que en verano pueden superar los **30 °C**.  
+- Su clima es **subártico extremo**, con inviernos largos y extremadamente fríos y veranos cortos pero cálidos.  
+- Presenta grandes variaciones térmicas entre estaciones, lo que la hace un caso interesante de estudio climático.
+
+#+caption: En yakutsk la nieve es muy frecuente, razón por la cual sus temperaturas suelen ser extremas en determinados períodos
+ [[file:images/nieve1.jpg]]
+
+** Además de :
+- Sus condiciones climáticas extremas, ideales para analizar grandes variaciones de temperatura, presión y humedad.  
+- La disponibilidad de datos abiertos en el API de OpenWeatherMap. ( consultamos antes de elegor la ciudad) 
+- Es un caso de estudio interesante por la forma en que sus habitantes se adaptan a cambios climáticos tan drásticos.
+
+
+* Uso de editores de texto en el proyecto
+
+Para el desarrollo de este proyecto hemos  utilizado dos editores de texto en consola: **Emacs** y **Nano**.
+
+** Emacs
+- Lo empleamos  principalmente para trabajar con **Org Mode**, ya que nos  permitió:
+  - Organizar toda la información y la documentación del proyecto.
+  - Generar automáticamente el sitio web (`index.html`) a partir del archivo `index.org`.
+  - Integrar gráficos, tablas y bloques de código en un mismo documento de forma ordenada y clara.
+
+** Nano
+- Utilisamos este editor de texto para realizar modificaciones rápidas en scripts y archivos de configuración directamente desde la terminal.
+- La verdad fue bastante sencillo de manejar ya que nos  permitió editar archivos como:
+  - `get-weather.sh`
+  - `graficas.py`
+  - La configuración del `crontab`
+- Todo esto sin necesidad de abrir una interfaz demasiado compleja para nuestro proyecto
+
+* Comandos de Linux utilizados en el proyecto
+
+Durante el desarrollo del proyecto, utilizamos diversos comandos de Linux que nos ayudaron a crear, organizar y automatizar todo el flujo de trabajo. A continuación, se listan con su respectiva función:
+
+** Comandos que usamos con respecto a la navegación y administración de carpetas
+- `ls`  
+  Lista los archivos y carpetas en el directorio actual.
+
+- `ls -l`  
+  Lista el contenido con detalles (permisos, propietario, tamaño, fecha).
+
+- `tree`  
+  Muestra toda la estructura de carpetas y archivos en forma de árbol.
+
+- `cd <carpeta>`  
+  Permite moverse entre carpetas (ejemplo: `cd YakutskWeather`).
+
+- `mkdir <nombre>`  
+  Crea una nueva carpeta (ejemplo: `mkdir images`).
+
+** Comandos que usamos  para ver y editar archivos
+- `nano <archivo>`  
+  Editor de texto sencillo en terminal para hacer cambios rápidos (ejemplo: `nano get-weather.sh`).
+
+- `emacs <archivo>`  
+  Editor avanzado que usamos principalmente para trabajar con `index.org` y generar el sitio web.
+
+- `cat <archivo>`  
+  Muestra el contenido completo de un archivo (ejemplo: `cat output.log`).
+
+- `tail -n 10 <archivo>`  
+  Muestra las últimas 10 líneas de un archivo (muy útil para revisar el CSV).
+
+- `chmod +x <archivo>`  
+  Da permisos de ejecución a un archivo (ejemplo: `chmod +x get-weather.sh`).
+
+** Comandos relacionados con scripts y automatización usados
+- `./get-weather.sh`  
+  Ejecuta el script principal que consulta la API, genera las gráficas y actualiza el sitio web.
+
+- `bash build.sh`  
+  Reconstruye el sitio web llamando a Emacs en modo batch para exportar `index.org` a `index.html`.
+
+- `crontab -l`  
+  Lista las tareas automáticas programadas con *cron*.
+
+- `crontab -e`  
+  Abre el editor para agregar o modificar tareas automáticas.
+
+** Comandos de copia y organización que se usaron
+- `cp <origen> <destino>`  
+  Copia archivos de un lugar a otro. Ejemplo:
+  - `cp images/*.png weather-site/content/images/`
+  - Copiamos las imágenes generadas a las carpetas del sitio web.
+
+** Comandos de servicios del sistema usados
+- `sudo apt install tree`  
+  Instala el comando `tree` para visualizar estructuras de carpetas.
+
+- `sudo systemctl status cron`  
+  Verifica si el servicio de *cron* (automatizador) está activo.
+
+- `sudo systemctl start cron`  
+  Inicia el servicio *cron* si está detenido.
+
+** Comandos para ejecutar Python ( Aunque Emacs tambièn fue usado para generar desde ahi la tabla de datos que se muestra al final de este trabajo)
+- `python3 <archivo.py>`  
+  Ejecuta scripts en Python. Ejemplo:
+  - `python3 get_weather.py`
+  - `python3 graficas.py`
+
+* Flujo general de nuestro proyecto
+1. Se consulta la API de OpenWeatherMap → Se guardan los datos en un archivo CSV. ( cuyo nombre dado es : clima-yakutsk-hoy)
+2. Se generan las gráficas a partir de los datos recolectados.
+3. Se copian las imágenes al sitio web.
+4. Se reconstruye automáticamente el sitio web (`index.html`) cada 15 minutos gracias a *crontab*.
+
+El proyecto fue creado en `/home/edison/YakutskWeather/`. (Dentro del subsistema de windows para Linux WSL)
+
+**  Estructura de carpetas y archivos ( tree ~/YakutskWeather)
+
+#+begin_src shell :results output :exports both
+/home/edison/YakutskWeather
+├── clima-yakutsk-hoy.csv          # Archivo CSV con los datos climáticos
+├── get_weather.py                 # Script en Python que consulta la API y guarda datos
+├── graficas.py                    # Script en Python que genera las gráficas
+├── get-weather.sh                 # Script en Bash que coordina todo el flujo
+├── images/                        # Carpeta temporal con imágenes generadas
+├── output.log                     # Log de ejecuciones automáticas (Crontab)
+└── weather-site/                  # Sitio web
+    ├── content/                   # Archivos fuente (Org Mode e imágenes)
+    │   ├── index.org              # Archivo principal con explicaciones, tablas y gráficas
+    │   └── images/                # Imágenes para exportación Org Mode
+    ├── public/                    # Resultado final (HTML e imágenes)
+    │   ├── index.html             # Página web generada
+    │   └── images/                # Imágenes visibles en la web
+    ├── build.sh                   # Script que reconstruye el sitio web
+    └── build-site.el              # Configuración de exportación de Emacs
+#+end_src
+
+
+* Scripts principales
+
+**  Script Python: get_weather.py
+
+- Este script desarrollado lo que hace es  consultar el API de OpenWeatherMap, procesa el JSON y guarda los datos en formato CSV con las columnas relevantes.
+- Se incluyen datos como temperatura, humedad, presión, viento, lluvia y nieve.
+
+#+begin_src python :exports both
+import requests
+import csv
+from datetime import datetime
+import os
+
+API_KEY = "fa11a2b9e65ce64d031a10e33fdb72a9"
+CITY = "Yakutsk"
+URL = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=metric"
+
+file_path = "clima-yakutsk-hoy.csv"
+file_exists = os.path.isfile(file_path)
+
+response = requests.get(URL)
+data = response.json()
+
+fieldnames = [
+    'datetime', 'temp', 'feels_like', 'temp_min', 'temp_max',
+    'humidity', 'pressure', 'wind_speed', 'clouds',
+    'weather_main', 'weather_description', 'rain_1h', 'snow_1h'
+]
+
+with open(file_path, 'a', newline='', encoding='utf-8') as csvfile:
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+    if not file_exists:
+        writer.writeheader()
+
+    writer.writerow({
+        'datetime': datetime.now().isoformat(),
+        'temp': data.get('main', {}).get('temp'),
+        'feels_like': data.get('main', {}).get('feels_like'),
+        'temp_min': data.get('main', {}).get('temp_min'),
+        'temp_max': data.get('main', {}).get('temp_max'),
+        'humidity': data.get('main', {}).get('humidity'),
+        'pressure': data.get('main', {}).get('pressure'),
+        'wind_speed': data.get('wind', {}).get('speed'),
+        'clouds': data.get('clouds', {}).get('all'),
+        'weather_main': data.get('weather', [{}])[0].get('main'),
+        'weather_description': data.get('weather', [{}])[0].get('description'),
+        'rain_1h': data.get('rain', {}).get('1h', 0),
+        'snow_1h': data.get('snow', {}).get('1h', 0)
+    })
+
+print("Datos del clima guardados correctamente.")
+#+end_src
+
+** graficas.py
+
+- Lee el CSV y genera las gráficas (temperatura, presión, lluvia, viento, nieve), a partir de los datos del CSV
+  
+  #+begin_src python :results output :exports both
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("clima-yakutsk-hoy.csv")
+df['datetime'] = pd.to_datetime(df['datetime'])
+
+plt.figure(figsize=(8,5))
+plt.plot(df['datetime'], df['temp'], marker='o')
+plt.title('Temperatura en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/temperature.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['pressure'], color='green')
+plt.title('Presión atmosférica en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/presion.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['rain_1h'], color='blue')
+plt.title('Lluvia en la última hora')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/lluvia.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['wind_speed'], color='purple')
+plt.title('Velocidad del viento en Yakutsk')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/viento.png")
+plt.clf()
+
+plt.plot(df['datetime'], df['snow_1h'], color='cyan')
+plt.title('Nieve en la última hora')
+plt.grid()
+plt.xticks(rotation=40)
+plt.tight_layout()
+plt.savefig("images/nieve.png")
+plt.clf()
+    
+  #+end_src
+
+** get-weather.sh
+- Activa el entorno de Conda/Mamba (base).Para que Python y las librerías necesarias (requests, pandas, matplotlib, etc.) estén disponibles en nuestro proyecto
+- Ejecuta el script get_weather.py
+- Ejecuta el script graficas.py
+- Copia las imágenes a las carpetas del sitio web
+- Para que se vean en el HTML, copia todas las imágenes generadas a:
+
+weather-site/content/images/ (Org Mode necesita esto para exportar)
+
+weather-site/public/images/ (la web las muestra desde aquí)
+
+#+begin_src shell :results output :exports both
+#!/usr/bin/env bash
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate base
+
+python3 get_weather.py
+python3 graficas.py
+
+cp images/*.png weather-site/content/images/
+cp images/*.png weather-site/public/images/
+
+cd weather-site
+bash build.sh
+#+end_src
+
+** Automatización con crontab ( Parte fundamental e importante del proyecto)
+
+Crontab se usa para automatizar la ejecución periódica de todo el flujo de recolección de datos, generación de gráficas y actualización del sitio web. Es decir, se encarga de que el sitio web se mantenga funcionando automáticamente sin tener  que ejecutarlo manualmente cada vez desde el propio  emacs o desde WSL.
+Ahora bien,Algo que debiamos saber para hacer nuestro proyecto, es como hacer que interactuara el crontab con el resto de archivos de nuestro proyecto, dado que si bien teniamos los scripts desarrollados, lo datos mostrados se mantenian estáticos, razon por la cual usamos el ejemplo de comando dado por el ingeniero en el archivo, el cual se muestra a continuación:
+ cabe aclarar : ( en nuestro proyecto este archivo de denomina: outpout.log )
+
+#+begin_src shell :results output :exports both
+
+  ,*/15 * * * * cd /home/edison/YakutskWeather && ./get-weather.sh >> output.log 2>&1
+#+end_src
+
+- Ahora, una vez establecimos el tiempo en el cual se iban  a "actualizar" los datos de las variables climatológicas, asi como las imagenes y regeneración de la página web, logramos entender que:
+  
+- Cada 15 minutos, el crontab llama a get-weather.sh.
+
+- get-weather.sh actualiza el CSV, genera gráficas y luego ejecuta build.sh.
+
+- build.sh usa build-site.el para regenerar el index.html con datos actualizados.
+
+- Al abrir la pagina web (public/index.html), vemos  las gráficas y tablas nuevas.
+
+  Cabe señalar que los archivos buil-site.el y build.sh fueron proporcionados por el ingeniero en el aula Virtual de la asignatura.
+
+
+* Generación del sitio web
+1. `build.sh`: Usa Emacs en modo batch para exportar el `index.org` a `index.html`.
+2. `build-site.el`: Configura la exportación indicando carpetas `content/` y `public/`.
+
+#+begin_src shell :results output :exports both
+#!/usr/bin/env bash
+emacs --batch -l ./build-site.el --eval "(org-publish-all t)"
+#+end_src
+
+
+** ¿Por qué hemos creado varias carpetas de imágenes?
+
+Bueno teniamos un problema con la actualización automática de las imagenes en la página web de forma directa , razòn por la cual decidimos implementar:
+
+- **images/**: Esto con el fin de que aquí se generen temporalmente las gráficas desde Python.
+- **weather-site/content/images/**: Nos dimos cuenta de que Org Mode necesita estas imágenes para poder exportarlas en el `index.org`.
+- **weather-site/public/images/**: Son las imágenes finales visibles en la web, que se van actualizando 
+
+Ya con esos cambios en la estructura del proyecto, pudimos automatizar la generación de las gráficas de las variables climatológicas en tiempo real. (Se puede mejorar en el futuro)
+
+
+# Reconstruir el sitio
+cd ~/YakutskWeather/weather-site
+bash build.sh
+#+end_src
+
+* Visualización de Resultados
+
+** Gráficas Generadas
+
+- **Temperatura en Yakutsk  vs Tiempo**
+
+#+caption: Temperatura Vs Tiempo
+[[file:images/temperature.png]]
+
+- **Presión en Yakutsk  vs Tiempo**
+
+#+caption: Presión Vs tiempo
+[[file:images/presion.png]]
+
+- **Lluvia en Yakutsk vs Tiempo**
+
+#+caption: Lluvia Vs tiempo
+[[file:images/lluvia.png]]
+
+- **Velocidad del Viento en Yakutsk vs Tiempo**
+
+#+caption: Velocidad del viento en tiempo real en Yakutsk
+[[file:images/viento.png]]
+
+- **Nieve en Yakutsk  vs Tiempo**
+#+caption: Nieve en Yakutsk
+[[file:images/nieve.png]]
+
+* Tabla de Datos Recientes (Últimos 10 registros)
+
+La siguiente tabla se actualiza automáticamente con los datos más recientes de Yakutsk.
+
+#+begin_src python :results value table :exports both
+import pandas as pd
+
+# Leer el CSV con los datos
+df = pd.read_csv("/home/edison/YakutskWeather/clima-yakutsk-hoy.csv")
+
+# Seleccionar columnas
+columnas = ["datetime", "temp", "humidity", "pressure", "wind_speed", "rain_1h", "snow_1h"]
+
+# Tomar los últimos 10 registros
+tabla = df[columnas].tail(10)
+
+# Regresar la tabla como lista (Org Mode la interpreta como tabla)
+return [tabla.columns.tolist()] + tabla.values.tolist()
+#+end_src
+
+#+RESULTS:
+| datetime                   |  temp | humidity | pressure | wind_speed | rain_1h | snow_1h |
+| 2025-08-03T13:15:02.967455 | 14.98 |       94 |     1006 |          1 |       0 |       0 |
+| 2025-08-03T13:30:02.656305 | 14.98 |       94 |     1006 |          1 |       0 |       0 |
+| 2025-08-03T13:45:02.579003 | 14.98 |       94 |     1006 |          1 |       0 |       0 |
+| 2025-08-03T14:00:02.568471 | 14.98 |       88 |     1006 |          2 |       0 |       0 |
+| 2025-08-03T14:15:03.084321 | 14.98 |       88 |     1006 |          2 |       0 |       0 |
+| 2025-08-03T14:30:02.865344 | 13.98 |       94 |     1006 |          2 |       0 |       0 |
+| 2025-08-03T14:45:02.475560 | 14.98 |       88 |     1006 |          3 |       0 |       0 |
+| 2025-08-03T15:00:03.064525 | 14.98 |       88 |     1006 |          3 |       0 |       0 |
+| 2025-08-03T15:15:02.992810 | 14.98 |       88 |     1006 |          3 |       0 |       0 |
+| 2025-08-03T15:30:02.897663 | 14.98 |       88 |     1006 |          3 |       0 |       0 |
+
+* Conclusión a la que llegamos:
+
+- Durante el proyecto nos topamos con varios retos que nos hicieron investigar bastante y adaptarnos sobre la marcha. Uno de los más complicados fue hacer que los scripts funcionen bien con crontab, porque nos dimos cuenta de que necesitaban rutas completas y permisos adecuados. También tuvimos problemas al trabajar con Emacs y los bloques de código en Org Mode, sobre todo al mezclar Shell y Python. Otra dificultad fue organizar bien las carpetas del proyecto para que todo se conecte correctamente: los datos, los gráficos y el sitio web. A pesar de todo, al ir solucionando estos problemas mejoramos mucho nuestras habilidades para depurar errores y mantener el orden. En general, todos estos desafíos nos ayudaron a aprender más y a trabajar mejor en equipo.
+- Al analizar el clima de Yakutsk, nos dimos cuenta de lo extremo que puede ser vivir en una de las ciudades más frías del mundo ( Aunque lo raro es que en las gráficas se ve que puede llegar a alcanzar altas temperaturas). Gracias a los datos que obtuvimos con la API, pudimos ver cómo cambian variables como la temperatura, la presión, el viento o la humedad a lo largo del día. Algo que nos llamó mucho la atención fue la gran diferencia entre el clima de esta ciudad y el de las nuestras, y cómo esos datos se reflejan claramente en las gráficas que generamos. 
+
+* Anexos:
+- Consideramos importante anexar algunos prompts que le pedimos a la IA para la realización de este proyecto mas que todo en la parte de conceptos:
+
+#+caption: Prompts pedidos a la IA ( Listado Final)
+[[file:images/prompt.png]]
+  
+*  Referencias
+
+Página para obtener API:
+
+- https://openweathermap.org/current
+
+Link del repositorio de GitHUb:
+
+- https://github.com/edisonsoto-123/WaterCity
+
+Fuente consultada para profundizar en los comandos de Linux:
+
+- https://www.freecodecamp.org/espanol/news/comandos-de-linux/
+  
+
+
+
+
